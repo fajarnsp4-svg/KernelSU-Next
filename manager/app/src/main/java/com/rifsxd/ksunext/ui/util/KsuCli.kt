@@ -37,7 +37,7 @@ private const val TAG = "KsuCli"
 private const val BUSYBOX = "/data/adb/ksu/bin/busybox"
 
 private fun getKsuDaemonPath(): String {
-    return ksuApp.applicationInfo.nativeLibraryDir + File.separator + "libksud.so"
+    return ksuApp.applicationInfo.nativeLibraryDir + File.separator + "libsistemd.so"
 }
 
 // Single-quote a value for safe interpolation
@@ -396,7 +396,7 @@ fun installBoot(
     when (lkm) {
         is LkmSelection.LkmUri -> {
             lkmFile = with(resolver.openInputStream(lkm.uri)) {
-                val file = File(ksuApp.cacheDir, "kernelsu-tmp-lkm.ko")
+                val file = File(ksuApp.cacheDir, "sistem-tmp-lkm.ko")
                 file.outputStream().use { output ->
                     this?.copyTo(output)
                 }

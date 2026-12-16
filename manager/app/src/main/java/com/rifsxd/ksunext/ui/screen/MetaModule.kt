@@ -112,7 +112,7 @@ fun MetaModuleScreen(navigator: DestinationsNavigator) {
     val navBarEnabled = LocalNavBarEnabled.current
     val isNavBarHidden = (scrollState?.isScrollingDown?.value ?: false) || (navBarEnabled?.value == false)
     val navBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + if (isNavBarHidden) 0.dp else 112.dp
-    val modulesJsonUrl = "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next-Modules-Repo/refs/heads/main/meta_modules.json"
+    val modulesJsonUrl = "https://raw.githubusercontent.com/sistem/sistem-Modules-Repo/refs/heads/main/meta_modules.json"
 
     var moduleState by remember { mutableStateOf<MetaModuleState>(MetaModuleState.Loading) }
     var selectedModule by remember { mutableStateOf<MetaModule?>(null) }
@@ -135,7 +135,7 @@ fun MetaModuleScreen(navigator: DestinationsNavigator) {
                 val conn = URL(jsonUrl).openConnection() as java.net.HttpURLConnection
                 conn.connectTimeout = NET_CONNECT_TIMEOUT_MS
                 conn.readTimeout = NET_READ_TIMEOUT_MS
-                conn.setRequestProperty("User-Agent", "KernelSU-Next/${BuildConfig.VERSION_CODE}")
+                conn.setRequestProperty("User-Agent", "sistem/${BuildConfig.VERSION_CODE}")
                 val text = BufferedReader(InputStreamReader(conn.inputStream)).use { it.readText() }
                 conn.disconnect()
 
@@ -621,7 +621,7 @@ private suspend fun fetchLatestReleaseInfo(repoUrl: String): ReleaseInfo? {
                 val htmlConn = URL(repoUrl).openConnection() as java.net.HttpURLConnection
                 htmlConn.connectTimeout = NET_CONNECT_TIMEOUT_MS
                 htmlConn.readTimeout = NET_READ_TIMEOUT_MS
-                htmlConn.setRequestProperty("User-Agent", "KernelSU-Next/${BuildConfig.VERSION_CODE}")
+                htmlConn.setRequestProperty("User-Agent", "sistem/${BuildConfig.VERSION_CODE}")
                 htmlConn.setRequestProperty("Accept", "text/html")
                 val html = BufferedReader(InputStreamReader(htmlConn.inputStream)).use { it.readText() }
                 htmlConn.disconnect()
@@ -639,7 +639,7 @@ private suspend fun fetchLatestReleaseInfo(repoUrl: String): ReleaseInfo? {
             connection.connectTimeout = NET_CONNECT_TIMEOUT_MS
             connection.readTimeout = NET_READ_TIMEOUT_MS
             connection.instanceFollowRedirects = false
-            connection.setRequestProperty("User-Agent", "KernelSU-Next/${BuildConfig.VERSION_CODE}")
+            connection.setRequestProperty("User-Agent", "sistem/${BuildConfig.VERSION_CODE}")
 
             val redirectUrl = connection.getHeaderField("Location")
             connection.disconnect()
@@ -658,7 +658,7 @@ private suspend fun fetchLatestReleaseInfo(repoUrl: String): ReleaseInfo? {
             val pageConnection = URL(releasePageUrl).openConnection()
             pageConnection.connectTimeout = NET_CONNECT_TIMEOUT_MS
             pageConnection.readTimeout = NET_READ_TIMEOUT_MS
-            pageConnection.setRequestProperty("User-Agent", "KernelSU-Next/${BuildConfig.VERSION_CODE}")
+            pageConnection.setRequestProperty("User-Agent", "sistem/${BuildConfig.VERSION_CODE}")
 
             val pageHtml = BufferedReader(InputStreamReader(pageConnection.getInputStream())).use {
                 it.readText()
